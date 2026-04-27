@@ -1,0 +1,191 @@
+type WorkoutLog = 
+ record {
+   durationMinutes: nat;
+   id: ID;
+   notes: opt text;
+   setsReps: opt text;
+   timestamp: Timestamp;
+   workoutType: text;
+   xpEarned: nat;
+ };
+type UserProfile = 
+ record {
+   createdAt: int;
+   heightCm: float64;
+   name: text;
+   updatedAt: int;
+   weightKg: float64;
+ };
+type Timestamp = int;
+type ReminderCategory = 
+ variant {
+   habit;
+   martialArts;
+   workout;
+ };
+type Reminder = 
+ record {
+   category: ReminderCategory;
+   createdAt: Timestamp;
+   id: ID;
+   isEnabled: bool;
+   reminderTime: Timestamp;
+   title: text;
+ };
+type ProfileResult = 
+ variant {
+   notFound;
+   ok: UserProfile;
+ };
+type MartialArtsLog = 
+ record {
+   durationMinutes: nat;
+   id: ID;
+   notes: opt text;
+   sparringRounds: nat;
+   style: text;
+   techniquesPracticed: text;
+   timestamp: Timestamp;
+   xpEarned: nat;
+ };
+type LevelUpRecord = 
+ record {
+   level: nat;
+   timestamp: Timestamp;
+   xp: nat;
+ };
+type ID = text;
+type HabitWithStats = 
+ record {
+   completedToday: bool;
+   currentStreak: nat;
+   habit: Habit;
+   lastCompleted: opt Timestamp;
+ };
+type HabitStreakStat = 
+ record {
+   currentStreak: nat;
+   habitId: ID;
+   habitName: text;
+   lastCompleted: opt Timestamp;
+   longestStreak: nat;
+ };
+type HabitFrequency = 
+ variant {
+   daily;
+   weekly;
+ };
+type HabitCompletion = 
+ record {
+   completedAt: Timestamp;
+   habitId: ID;
+   id: ID;
+   streakAtCompletion: nat;
+   xpEarned: nat;
+ };
+type Habit = 
+ record {
+   createdAt: Timestamp;
+   frequency: HabitFrequency;
+   id: ID;
+   isActive: bool;
+   name: text;
+   xpReward: nat;
+ };
+type DailyXPStat = 
+ record {
+   date: text;
+   xpEarned: nat;
+ };
+type CompleteHabitResult = 
+ record {
+   completion: HabitCompletion;
+   leveledUp: bool;
+   newStreak: nat;
+   xpEarned: nat;
+ };
+type CharacterProfile = 
+ record {
+   currentLevel: nat;
+   currentXP: nat;
+   levelTitle: text;
+   levelUpHistory: vec LevelUpRecord;
+   rankProgress: float64;
+   rankTitle: text;
+   totalXPEarned: nat;
+   xpForNextRank: nat;
+ };
+type AddXPResult = 
+ record {
+   levelTitle: text;
+   leveledUp: bool;
+   newLevel: nat;
+   newXP: nat;
+   rankTitle: text;
+ };
+type ActivityLog = 
+ record {
+   activityId: text;
+   activityName: text;
+   category: text;
+   id: text;
+   timestamp: int;
+   value: opt text;
+   xpEarned: nat;
+ };
+type ActivityEntry = 
+ record {
+   activityType: text;
+   timestamp: Timestamp;
+   title: text;
+   xpEarned: nat;
+ };
+type ActivityConfig = 
+ record {
+   category: text;
+   createdAt: int;
+   id: text;
+   isCustom: bool;
+   name: text;
+   xpReward: nat;
+ };
+service : {
+  addXP: (amount: nat) -> (AddXPResult);
+  completeHabit: (habitId: text) -> (CompleteHabitResult);
+  createHabit: (name: text, frequency: HabitFrequency, xpReward: nat) ->
+   (Habit);
+  createReminder: (title: text, category: ReminderCategory, reminderTime:
+   int) -> (Reminder);
+  deleteActivityConfig: (id: text) -> (bool);
+  deleteHabit: (habitId: text) -> (bool);
+  deleteMartialArtsLog: (id: text) -> (bool);
+  deleteReminder: (id: text) -> (bool);
+  deleteWorkout: (id: text) -> (bool);
+  getActivityConfigs: () -> (vec ActivityConfig);
+  getActivityHistory: (limit: nat) -> (vec ActivityEntry) query;
+  getActivityLogs: () -> (vec ActivityLog) query;
+  getAllStreaks: () -> (vec HabitStreakStat) query;
+  getCharacter: () -> (CharacterProfile) query;
+  getDailyXPStats: (days: nat) -> (vec DailyXPStat) query;
+  getHabitCompletions: (habitId: text, limit: nat) ->
+   (vec HabitCompletion) query;
+  getHabits: () -> (vec HabitWithStats) query;
+  getMartialArtsLogs: (limit: nat) -> (vec MartialArtsLog) query;
+  getProfile: () -> (ProfileResult) query;
+  getReminders: () -> (vec Reminder) query;
+  getTodayActivityLogs: () -> (vec ActivityLog) query;
+  getWorkouts: (limit: nat) -> (vec WorkoutLog) query;
+  logActivity: (activityId: text, value: opt text) -> (opt ActivityLog);
+  logMartialArts: (style: text, techniquesPracticed: text, sparringRounds:
+   nat, durationMinutes: nat, notes: opt text, xpEarned: nat) ->
+   (MartialArtsLog);
+  logWorkout: (workoutType: text, durationMinutes: nat, setsReps: opt text,
+   notes: opt text, xpEarned: nat) -> (WorkoutLog);
+  saveActivityConfig: (name: text, category: text, xpReward: nat, isCustom:
+   bool) -> (ActivityConfig);
+  saveProfile: (name: text, weightKg: float64, heightCm: float64) ->
+   (UserProfile);
+  updateActivityXP: (id: text, xpReward: nat) -> (opt ActivityConfig);
+  updateReminder: (id: text, reminderTime: int, isEnabled: bool) ->
+   (opt Reminder);
+}

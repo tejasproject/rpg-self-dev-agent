@@ -1,0 +1,158 @@
+// Version: 1.0.0
+type ActivityConfig__130367682 =
+  {
+    category : Text;
+    createdAt : Int;
+    id : Text;
+    isCustom : Bool;
+    name : Text;
+    xpReward : Nat
+  };
+type ActivityLog__932160548 =
+  {
+    activityId : Text;
+    activityName : Text;
+    category : Text;
+    id : Text;
+    timestamp : Int;
+    value : ?Text;
+    xpEarned : Nat
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type HabitCompletion__1040107549 =
+  {
+    completedAt : Timestamp__301639476;
+    habitId : ID__124105379;
+    id : ID__124105379;
+    streakAtCompletion : Nat;
+    xpEarned : Nat
+  };
+type HabitFrequency__1015607755 = {#daily; #weekly};
+type Habit__911404419 =
+  {
+    createdAt : Timestamp__301639476;
+    frequency : HabitFrequency__1015607755;
+    id : ID__124105379;
+    isActive : Bool;
+    name : Text;
+    xpReward : Nat
+  };
+type ID__124105379 = Text;
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type LevelUpRecord__906644991 =
+  {level : Nat; timestamp : Timestamp__301639476; xp : Nat};
+type List__415060402<T> = List__790383201<T>;
+type List__790383201<T> =
+  {
+    var blockIndex : Nat__490723111;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__490723111
+  };
+type MartialArtsLog__196842630 =
+  {
+    durationMinutes : Nat;
+    id : ID__124105379;
+    notes : ?Text;
+    sparringRounds : Nat;
+    style : Text;
+    techniquesPracticed : Text;
+    timestamp : Timestamp__301639476;
+    xpEarned : Nat
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type ReminderCategory__1065305568 = {#habit; #martialArts; #workout};
+type Reminder__263366926 =
+  {
+    category : ReminderCategory__1065305568;
+    createdAt : Timestamp__301639476;
+    id : ID__124105379;
+    isEnabled : Bool;
+    reminderTime : Timestamp__301639476;
+    title : Text
+  };
+type Timestamp__301639476 = Int;
+type UserProfile__446616884 =
+  {
+    createdAt : Int;
+    heightCm : Float;
+    name : Text;
+    updatedAt : Int;
+    weightKg : Float
+  };
+type WorkoutLog__686172812 =
+  {
+    durationMinutes : Nat;
+    id : ID__124105379;
+    notes : ?Text;
+    setsReps : ?Text;
+    timestamp : Timestamp__301639476;
+    workoutType : Text;
+    xpEarned : Nat
+  };
+actor {
+  stable activityConfigIdCounter : {var value : Nat};
+  stable activityConfigs :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ActivityConfig__130367682]];
+      var elementIndex : Nat__490723111
+    };
+  stable activityLogIdCounter : {var value : Nat};
+  stable activityLogs :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ActivityLog__932160548]];
+      var elementIndex : Nat__490723111
+    };
+  stable characterState :
+    {var currentLevel : Nat; var currentXP : Nat; var totalXPEarned : Nat};
+  stable completionIdCounter : {var value : Nat};
+  stable defaultConfigs : [ActivityConfig__130367682];
+  stable habitCompletions :
+    {
+      var root :
+        Node__46230540<Text, List__415060402<HabitCompletion__1040107549>>;
+      var size : Nat__490723111
+    };
+  stable habitIdCounter : {var value : Nat};
+  stable habits :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Habit__911404419]];
+      var elementIndex : Nat__490723111
+    };
+  stable levelUpHistory :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?LevelUpRecord__906644991]];
+      var elementIndex : Nat__490723111
+    };
+  stable maIdCounter : {var value : Nat};
+  stable maLogs :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?MartialArtsLog__196842630]];
+      var elementIndex : Nat__490723111
+    };
+  stable reminderIdCounter : {var value : Nat};
+  stable reminders :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Reminder__263366926]];
+      var elementIndex : Nat__490723111
+    };
+  stable userProfileHolder : {var value : ?UserProfile__446616884};
+  stable workoutIdCounter : {var value : Nat};
+  stable workoutLogs :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?WorkoutLog__686172812]];
+      var elementIndex : Nat__490723111
+    }
+};

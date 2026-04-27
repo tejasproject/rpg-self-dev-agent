@@ -1,0 +1,27 @@
+{
+  "overview": "An RPG-style self-development tracker with categorized activity tabs (Physical, Mental, Learning, Recreation), gamified XP ranking from Novice to Samurai, user profile with BMI and kcal display, streak badges, and voice-activated activity logging.",
+  "features": [
+    "Restructured tabs: Physical, Mental, Learning, Recreation with Add New in each",
+    "User profile with name, weight, height, BMI, and daily kcal display",
+    "New XP ranking system: Novice I-III through Samurai at 50,000 EXP",
+    "Per-activity XP configuration on first use and for new custom activities",
+    "Streak badges on home page showing fire emoji with streak day count",
+    "Voice agent greets by name and logs activities to correct category automatically",
+    "Physical tab: Workout, Martial Arts, Running (km), Sports (name input)",
+    "Mental tab: Reading, Meditation, Not Distraction, Diary entry",
+    "Learning tab: custom trackable habits like chess, public speaking",
+    "Recreation tab: Guitar, Drawing plus custom additions"
+  ],
+  "category": "health-fitness",
+  "tags": [
+    "rpg",
+    "self-development",
+    "habit-tracker",
+    "gamification",
+    "voice-agent",
+    "fitness",
+    "mobile",
+    "dark-theme"
+  ],
+  "last_updated": "2026-04-27T03:25:54.600Z"
+}

@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Space Grotesk";
+    --font-body: "DM Sans";
+    --font-mono: "Geist Mono";
+    --radius: 0.625rem;
+
+    --background: 0.14 0.01 260;
+    --foreground: 0.92 0.01 260;
+    --card: 0.18 0.014 260;
+    --card-foreground: 0.92 0.01 260;
+    --popover: 0.22 0.016 260;
+    --popover-foreground: 0.92 0.01 260;
+
+    --primary: 0.65 0.25 300;
+    --primary-foreground: 0.14 0.01 300;
+
+    --secondary: 0.22 0.02 260;
+    --secondary-foreground: 0.85 0.01 260;
+    --muted: 0.22 0.02 260;
+    --muted-foreground: 0.55 0.01 260;
+
+    --accent: 0.65 0.25 300;
+    --accent-foreground: 0.14 0.01 300;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.95 0.01 25;
+
+    --border: 0.28 0.016 260;
+    --input: 0.28 0.016 260;
+    --ring: 0.65 0.25 300;
+
+    --chart-1: 0.65 0.25 300;
+    --chart-2: 0.6 0.22 220;
+    --chart-3: 0.65 0.22 145;
+    --chart-4: 0.7 0.2 65;
+    --chart-5: 0.7 0.2 25;
+
+    --sidebar: 0.18 0.014 260;
+    --sidebar-foreground: 0.92 0.01 260;
+    --sidebar-primary: 0.65 0.25 300;
+    --sidebar-primary-foreground: 0.14 0.01 300;
+    --sidebar-accent: 0.22 0.02 260;
+    --sidebar-accent-foreground: 0.85 0.01 260;
+    --sidebar-border: 0.28 0.016 260;
+    --sidebar-ring: 0.65 0.25 300;
+  }
+
+  .dark {
+    --background: 0.14 0.01 260;
+    --foreground: 0.92 0.01 260;
+    --card: 0.18 0.014 260;
+    --card-foreground: 0.92 0.01 260;
+    --popover: 0.22 0.016 260;
+    --popover-foreground: 0.92 0.01 260;
+
+    --primary: 0.65 0.25 300;
+    --primary-foreground: 0.14 0.01 300;
+
+    --secondary: 0.22 0.02 260;
+    --secondary-foreground: 0.85 0.01 260;
+    --muted: 0.22 0.02 260;
+    --muted-foreground: 0.55 0.01 260;
+
+    --accent: 0.65 0.25 300;
+    --accent-foreground: 0.14 0.01 300;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.95 0.01 25;
+
+    --border: 0.28 0.016 260;
+    --input: 0.28 0.016 260;
+    --ring: 0.65 0.25 300;
+
+    --chart-1: 0.65 0.25 300;
+    --chart-2: 0.6 0.22 220;
+    --chart-3: 0.65 0.22 145;
+    --chart-4: 0.7 0.2 65;
+    --chart-5: 0.7 0.2 25;
+
+    --sidebar: 0.18 0.014 260;
+    --sidebar-foreground: 0.92 0.01 260;
+    --sidebar-primary: 0.65 0.25 300;
+    --sidebar-primary-foreground: 0.14 0.01 300;
+    --sidebar-accent: 0.22 0.02 260;
+    --sidebar-accent-foreground: 0.85 0.01 260;
+    --sidebar-border: 0.28 0.016 260;
+    --sidebar-ring: 0.65 0.25 300;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/assets/fonts/SpaceGrotesk.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("/assets/fonts/DMSans.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono.woff2") format("woff2");
+  font-display: swap;
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Safe area bottom padding for mobile notch devices */
+  .safe-area-inset-bottom {
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  }
+
+  /* RPG accent button colors */
+  .btn-purple {
+    @apply bg-[oklch(0.65_0.25_300)] text-[oklch(0.14_0.01_300)] hover:bg-[oklch(0.7_0.27_300)] active:bg-[oklch(0.6_0.23_300)];
+  }
+
+  .btn-blue {
+    @apply bg-[oklch(0.6_0.22_220)] text-[oklch(0.14_0.01_220)] hover:bg-[oklch(0.65_0.24_220)] active:bg-[oklch(0.55_0.2_220)];
+  }
+
+  .btn-green {
+    @apply bg-[oklch(0.65_0.22_145)] text-[oklch(0.14_0.01_145)] hover:bg-[oklch(0.7_0.24_145)] active:bg-[oklch(0.6_0.2_145)];
+  }
+
+  .btn-orange {
+    @apply bg-[oklch(0.7_0.2_65)] text-[oklch(0.14_0.01_65)] hover:bg-[oklch(0.75_0.22_65)] active:bg-[oklch(0.65_0.18_65)];
+  }
+
+  /* XP bar gradient */
+  .xp-gradient {
+    background: linear-gradient(
+      90deg,
+      oklch(0.65 0.25 300),
+      oklch(0.6 0.22 220),
+      oklch(0.65 0.22 145),
+      oklch(0.7 0.2 65)
+    );
+  }
+
+  /* Level-up animation */
+  @keyframes level-up-pulse {
+    0% {
+      transform: scale(0.8);
+      opacity: 0;
+    }
+    50% {
+      transform: scale(1.05);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  .animate-level-up {
+    animation: level-up-pulse 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+}
